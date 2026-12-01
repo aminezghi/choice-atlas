@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   HALLMARK DESIGN SYSTEM TOKENS — ATELIER (LIGHT) & CARBON STUDIO (DARK)
+   ========================================================================== */
+:root,
+[data-theme="light"] {
+  --bg-canvas: #f6f3ec;
+  --bg-surface: #ffffff;
+  --bg-elevated: #efeae0;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+
+  --text-ink: #161513;
+  --text-secondary: #4a4740;
+  --text-muted: #78736a;
+
+  --border-hairline: #e2dcd0;
+  --border-strong: #c9c1b2;
+
+  /* Editorial Terracotta / Cobalt / Viridian Palette */
+  --accent-primary: #c84b31;
+  --accent-primary-soft: rgba(200, 75, 49, 0.11);
+  --accent-primary-text: #a3361f;
+
+  --accent-teal: #18795b;
+  --accent-teal-soft: rgba(24, 121, 91, 0.11);
+
+  --accent-amber: #b87514;
+  --accent-amber-soft: rgba(184, 117, 20, 0.12);
+
+  --accent-crimson: #be2e3b;
+  --accent-crimson-soft: rgba(190, 46, 59, 0.11);
+
+  --chart-grid: #e2dcd0;
+  --chart-axis: #8c867a;
+  --shadow-card: 0 4px 20px -2px rgba(22, 21, 19, 0.06), 0 1px 3px 0 rgba(22, 21, 19, 0.04);
+  --shadow-float: 0 20px 40px -12px rgba(22, 21, 19, 0.14);
+
+  --rgb-canvas: 246 243 236;
+  --rgb-surface: 255 255 255;
+  --rgb-elevated: 239 234 224;
+  --rgb-ink: 22 21 19;
+  --rgb-secondary: 74 71 64;
+  --rgb-muted: 120 115 106;
+  --rgb-hairline: 226 220 208;
+  --rgb-strong: 201 193 178;
+  --rgb-brand: 200 75 49;
+  --rgb-teal: 24 121 91;
+  --rgb-amber: 184 117 20;
+  --rgb-crimson: 190 46 59;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0d0d0c;
+  --bg-surface: #161614;
+  --bg-elevated: #201f1c;
+  --bg-glass: rgba(22, 22, 20, 0.86);
+
+  --text-ink: #f4f1ea;
+  --text-secondary: #b5b0a6;
+  --text-muted: #7d7970;
+
+  --border-hairline: #282723;
+  --border-strong: #3d3b35;
+
+  --accent-primary: #ee6c4d;
+  --accent-primary-soft: rgba(238, 108, 77, 0.15);
+  --accent-primary-text: #f58a70;
+
+  --accent-teal: #34b38a;
+  --accent-teal-soft: rgba(52, 179, 138, 0.15);
+
+  --accent-amber: #e6a635;
+  --accent-amber-soft: rgba(230, 166, 53, 0.15);
+
+  --accent-crimson: #ef5362;
+  --accent-crimson-soft: rgba(239, 83, 98, 0.15);
+
+  --chart-grid: #262522;
+  --chart-axis: #6e6a61;
+  --shadow-card: 0 8px 28px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  --shadow-float: 0 24px 48px -12px rgba(0, 0, 0, 0.7);
+
+  --rgb-canvas: 13 13 12;
+  --rgb-surface: 22 22 20;
+  --rgb-elevated: 32 31 28;
+  --rgb-ink: 244 241 234;
+  --rgb-secondary: 181 176 166;
+  --rgb-muted: 125 121 112;
+  --rgb-hairline: 40 39 35;
+  --rgb-strong: 61 59 53;
+  --rgb-brand: 238 108 77;
+  --rgb-teal: 52 179 138;
+  --rgb-amber: 230 166 53;
+  --rgb-crimson: 239 83 98;
+}
+
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Blueprint laboratory subtle dot matrix background */
+.lab-grid-bg {
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.card-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.card-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.75rem;
+}
+
+/* Custom Range Input — Tactile Bench Instrument Slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+/* Instant Focus States */
+*:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
