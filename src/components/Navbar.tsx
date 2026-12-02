@@ -35,7 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onToggleTheme
 }) => {
   return (
-    <header className="sticky top-0 z-40 bg-surface/90 backdrop-blur-xl border-b border-hairline transition-colors">
+    <header className="sticky top-0 z-40 shrink-0 bg-surface/90 backdrop-blur-xl border-b border-hairline transition-colors">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         {/* Brand Identity — Hallmark Editorial Style */}
         <div className="flex items-center gap-3 shrink-0">

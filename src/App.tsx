@@ -107,7 +107,7 @@ export const App: React.FC = () => {
   const activeTheory = THEORIES.find((t) => t.id === activeTheoryId) || THEORIES[0];
 
   return (
-    <div className="min-h-screen bg-canvas text-ink flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen md:h-screen md:overflow-hidden bg-canvas text-ink flex flex-col font-sans transition-colors duration-200">
       <Navbar
         currentView={currentView}
         onSelectView={setCurrentView}
@@ -119,12 +119,12 @@ export const App: React.FC = () => {
         onToggleTheme={() => setIsDarkMode((prev) => !prev)}
       />
 
-      <div className="flex-1 flex flex-col md:flex-row md:h-[calc(100vh-4rem)] md:overflow-hidden">
+      <div className="flex-1 min-h-0 flex flex-col md:flex-row md:overflow-hidden">
         <AnimatePresence mode="wait">
           {currentView === 'theories' && (
             <div
               key="theories-view"
-              className="flex-1 flex flex-col md:flex-row md:h-full md:overflow-hidden w-full"
+              className="flex-1 min-h-0 flex flex-col md:flex-row md:overflow-hidden w-full"
             >
               <Sidebar
                 theories={THEORIES}
@@ -134,7 +134,7 @@ export const App: React.FC = () => {
                 completedQuizzes={progress.completedQuizzes}
               />
 
-              <main ref={mainScrollRef} className="flex-1 overflow-y-auto px-4 sm:px-8 py-6">
+              <main ref={mainScrollRef} className="flex-1 min-h-0 h-full overflow-y-auto overscroll-contain px-4 sm:px-8 py-6">
                 <TheoryView
                   key={activeTheory.id}
                   theory={activeTheory}
@@ -155,7 +155,7 @@ export const App: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
-              className="flex-1 overflow-y-auto px-4 sm:px-8 py-6 w-full"
+              className="flex-1 min-h-0 h-full overflow-y-auto overscroll-contain px-4 sm:px-8 py-6 w-full"
             >
               <div className="max-w-6xl mx-auto">
                 <CustomScenarioBuilder />
@@ -171,7 +171,7 @@ export const App: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
-              className="flex-1 overflow-y-auto px-4 sm:px-8 py-6 w-full"
+              className="flex-1 min-h-0 h-full overflow-y-auto overscroll-contain px-4 sm:px-8 py-6 w-full"
             >
               <DarkPatternsInspector />
             </motion.main>

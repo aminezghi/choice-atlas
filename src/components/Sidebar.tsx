@@ -70,9 +70,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
   });
 
   return (
-    <aside className="w-full md:w-72 xl:w-80 shrink-0 max-h-72 md:max-h-none md:h-full bg-surface border-b md:border-b-0 md:border-r border-hairline flex flex-col overflow-hidden select-none transition-colors">
+    <aside className="w-full md:w-72 xl:w-80 shrink-0 min-h-0 max-h-72 md:max-h-none md:h-full bg-surface border-b md:border-b-0 md:border-r border-hairline flex flex-col overflow-hidden select-none transition-colors">
       {/* Filter Input */}
-      <div className="p-4 border-b border-hairline">
+      <div className="p-4 border-b border-hairline shrink-0">
         <div className="relative">
           <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-muted" />
           <input
@@ -86,7 +86,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Category Tracks */}
-      <div className="flex-1 overflow-y-auto p-3 space-y-4">
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3 space-y-4">
         {CATEGORIES.map((category) => {
           const categoryTheories = filteredTheories.filter((t) => t.category === category.id);
           if (categoryTheories.length === 0) return null;
