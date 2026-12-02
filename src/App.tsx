@@ -3,6 +3,7 @@ import { THEORIES } from './data/theories';
 import { Navbar, AppViewMode } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
 import { TheoryView } from './components/TheoryView';
+import { ExperimentalTasksLab } from './components/ExperimentalTasksLab';
 import { CustomScenarioBuilder } from './components/CustomScenarioBuilder';
 import { DarkPatternsInspector } from './components/DarkPatternsInspector';
 import { BehavioralProfileModal } from './components/BehavioralProfileModal';
@@ -145,6 +146,19 @@ export const App: React.FC = () => {
                 />
               </main>
             </div>
+          )}
+
+          {currentView === 'tasks-lab' && (
+            <motion.div
+              key="tasks-lab-view"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+              className="flex-1 min-h-0 h-full overflow-hidden w-full"
+            >
+              <ExperimentalTasksLab />
+            </motion.div>
           )}
 
           {currentView === 'custom-lab' && (

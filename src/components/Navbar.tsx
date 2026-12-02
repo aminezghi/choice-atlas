@@ -7,11 +7,12 @@ import {
   Sun,
   Moon,
   Cpu,
-  BookOpen
+  BookOpen,
+  FlaskConical
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-export type AppViewMode = 'theories' | 'custom-lab' | 'dark-patterns';
+export type AppViewMode = 'theories' | 'tasks-lab' | 'custom-lab' | 'dark-patterns';
 
 interface NavbarProps {
   currentView: AppViewMode;
@@ -61,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <nav className="flex items-center gap-1 bg-canvas p-1 rounded-xl border border-hairline relative shrink-0">
           <button
             onClick={() => onSelectView('theories')}
-            className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+            className={`relative flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
               currentView === 'theories' ? 'text-white' : 'text-secondary hover:text-ink'
             }`}
           >
@@ -77,8 +78,25 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           <button
+            onClick={() => onSelectView('tasks-lab')}
+            className={`relative flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+              currentView === 'tasks-lab' ? 'text-white' : 'text-secondary hover:text-ink'
+            }`}
+          >
+            {currentView === 'tasks-lab' && (
+              <motion.div
+                layoutId="navbarActiveTab"
+                className="absolute inset-0 bg-brand rounded-lg"
+                transition={{ type: 'spring', bounce: 0.15, duration: 0.4 }}
+              />
+            )}
+            <FlaskConical className="w-3.5 h-3.5 relative z-10 shrink-0" />
+            <span className="relative z-10">Task Lab (13)</span>
+          </button>
+
+          <button
             onClick={() => onSelectView('custom-lab')}
-            className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+            className={`relative flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
               currentView === 'custom-lab' ? 'text-white' : 'text-secondary hover:text-ink'
             }`}
           >
@@ -95,7 +113,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={() => onSelectView('dark-patterns')}
-            className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+            className={`relative flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
               currentView === 'dark-patterns' ? 'text-white' : 'text-secondary hover:text-ink'
             }`}
           >
@@ -115,10 +133,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={onOpenSearch}
-            className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-canvas border border-hairline hover:border-strong text-secondary hover:text-ink text-xs transition-colors"
+            className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-canvas border border-hairline hover:border-strong text-secondary hover:text-ink text-xs transition-colors"
           >
             <Search className="w-3.5 h-3.5" />
-            <span>Search</span>
+            <span className="hidden xl:inline">Search</span>
             <kbd className="text-[10px] font-mono bg-elevated px-1.5 py-0.5 rounded border border-hairline text-muted">
               ⌘K
             </kbd>

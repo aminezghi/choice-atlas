@@ -428,5 +428,291 @@ export const TIME_SOCIAL_THEORIES: TheoryModule[] = [
         conceptTaught: 'Conditional Cooperation & Altruistic Punishment'
       }
     ]
+  },
+  {
+    id: 'ambiguity-vs-risk-paradigms',
+    title: 'Ambiguity vs. Explicit Risk & Experimental Elicitation (BART, BRET, CCT, CGT, GDT)',
+    shortTitle: 'Risk Elicitation Paradigms',
+    category: 'time-social',
+    pioneers: ['Decision Under Uncertainty', 'Experimental Risk Psychometrics'],
+    year: 2013,
+    tagline:
+      'Behavioral risk measures diverge sharply across Ambiguous vs. Explicit probabilities, Hot vs. Cold affect, and whether busted trials censor intended decisions.',
+    coreEquation:
+      'RiskMetric = f(ExplicitOdds vs. Ambiguity, AffectiveFeedback, UncensoredStopPoint)',
+    coreEquationExplanation:
+      'Standard BART censors burst trials (scored via Adjusted Mean Pumps), whereas Automatic BART and BRET record exact intended targets uncensored, and CCT splits Hot affective flips from Cold analytical choices.',
+    homoEconomicusView:
+      'A person possesses a single stable CRRA risk-aversion parameter r that predicts identical risk behavior whether probabilities are ambiguous, explicit, or sequential.',
+    humanRealityView:
+      'People show Ambiguity Aversion (cautious under hidden odds), behave far more impulsively in "Hot" card-by-card sequential modes (CCT-Hot, manual BART) than in "Cold" upfront modes (CCT-Cold, Automatic BART), and change risk appetite drastically when starting with a loss-framed endowment!',
+    keyConcepts: [
+      'Ambiguous Uncertainty (BART, Loss-BART) vs. Explicit Odds (Known-BART, BRET, CGT, GDT)',
+      'Data Censoring & Truncation (Manual BART Popped Trials vs. Uncensored BRET / Auto-BART)',
+      '"Hot" Affective Sequential Risk vs. "Cold" Deliberative Planning (Columbia Card Task)',
+      'Temporal Impulsivity vs. Probabilistic Risk (Delay Discounting Certainty Horizon)'
+    ],
+    scientistDebate: {
+      scientistA: {
+        name: 'Sequential Behavioral Analogue School',
+        affiliation: 'Clinical & Neurocognitive Psychometrics',
+        stance:
+          'Dynamic tasks like BART and CCT-Hot capture real-world emotional arousal, motor impulsivity, and incremental feedback that static gambles miss.'
+      },
+      scientistB: {
+        name: 'Structural Econometric Elicitation School',
+        affiliation: 'Experimental Economics',
+        stance:
+          'Explicit uncensored tasks like BRET and Auto-BART prevent truncation bias and measure clean CRRA utility curvature without confounding learning or fatigue.'
+      },
+      coreDebateQuestion:
+        'Why do correlations between clinical risk tasks (BART, IGT) and economic risk tasks (BRET, CGT) frequently diverge?',
+      empiricalConsensus:
+        'Because risk-taking is domain- and process-specific: tasks vary systematically across Ambiguity vs. Risk, Learning vs. Static Odds, and Hot Affect vs. Cold Executive Control.'
+    },
+    developerTakeaway:
+      'Switch to the "Task Lab (13)" tab in the top bar to test every single paradigm interactively (BART variants, BRET, CCT Hot/Cold, CGT, GDT, Devil’s Task, and Delay Discounting).',
+    experiment: {
+      title: 'The Censoring & Hot-vs-Cold Risk Paradox',
+      hypothesis:
+        'Recording intended stop counts before outcome reveal avoids censoring bias, and Cold upfront planning produces more cautious targets than Hot sequential clicking.',
+      steps: [
+        {
+          id: 'censoring_step',
+          prompt:
+            'In classic manual BART, a participant intended to pump 20 times, but the balloon popped on pump #8. If you analyze raw average pumps across ALL trials, what happens to your measurement?',
+          contextText: 'Compare manual BART censoring vs. Automatic BART / BRET uncensored recording.',
+          type: 'product-choice',
+          options: [
+            {
+              id: 'truncated_bias',
+              label: 'Downward Truncation Bias: Popped trials undercount true risk propensity unless excluded (Adjusted Mean Pumps) or elicited upfront (BRET / Auto-BART)',
+              detail: 'Early pops mask how high the participant actually intended to go',
+              badge: 'Psychometric Censoring Effect',
+              isRational: true
+            },
+            {
+              id: 'unbiased_raw',
+              label: 'Zero bias: Pump #8 equals the participant’s true intended risk limit',
+              detail: 'Confuses stochastic burst event with planned stopping point',
+              badge: 'Truncation Error'
+            }
+          ]
+        }
+      ],
+      calculateResult: (answers) => {
+        const right = answers['censoring_step'] === 'truncated_bias';
+        return {
+          userClassification: right ? 'Risk Psychometrics Specialist' : 'Raw-Mean Observer',
+          metricName: 'Elicitation Bias Control',
+          userMetric: right ? 'Corrected Censoring & Hot/Cold Confounds' : 'Uncorrected Burst Truncation',
+          rationalBenchmark: 'Separate intended risk limit from random realization',
+          empiricalHumanBenchmark: 'Lejuez et al. (2002) & Crosetto/Filippin (2013): Adjusted Pumps & BRET were specifically created to solve burst censoring',
+          verdict: right
+            ? 'Correct! That exact truncation problem inspired Adjusted Mean Pumps on manual BART, Automatic BART upfront input, and BRET’s reveal-after-stopping 10×10 grid!'
+            : 'Counting popped trials at their burst number artificially shrinks measured risk-taking among aggressive risk-seekers.',
+          psychologicalAnalysis:
+            'Choosing between BART, Auto-BART, BRET, CGT, CCT, and GDT depends on whether you want to isolate ambiguity, motor impulsivity, hot affect, or pure executive probability weighting.'
+        };
+      }
+    },
+    caseStudy: {
+      brandOrContext: 'Behavioral Risk Profiling Across Clinical, Youth & Economic Cohorts',
+      headline: 'Matching the Right Elicitation Task to the Research Question',
+      problemSummary:
+        'Using the wrong risk paradigm conflates ambiguity aversion, reward learning, motor impulsivity, and time preference.',
+      behavioralMechanism:
+        'Taxonomic comparison across the 13 experimental tasks separates: (1) Ambiguous uncertainty (BART, Loss-BART, IGT), (2) Mixed associative cue learning (BELT), (3) Explicit known risk (Known-BART, BRET, CGT, CCT, Devil’s Task, GDT), and (4) Certain intertemporal impatience (Delay Discounting). Try all 13 directly inside Task Lab (13)!',
+      experimentSetup:
+        'Multi-paradigm psychometric comparison across Hot/Cold, Gain/Loss, and Ambiguous/Explicit dimensions.',
+      empiricalData: {
+        labelA: 'Manual BART Raw All-Trial Mean',
+        valueA: 'Underestimates risk-seekers due to burst censoring',
+        labelB: 'BRET & Auto-BART Uncensored Elicitation',
+        valueB: '100% uncensored risk preference observation',
+        metricDescription: 'Design choice eliminates confounding between stochastic bursts and intended risk.'
+      },
+      ethicalTakeaway:
+        'Age-appropriate incentives (like BART-Y prize tiers) and non-deceptive explicit odds ensure fair risk assessment across diverse populations.',
+      interactiveComparison: {
+        optionA: { title: 'Classic Manual BART', subtitle: 'Captures incremental tension & motor impulsivity under ambiguity.', tag: 'Hot Ambiguous Risk' },
+        optionB: { title: 'BRET 10×10 Grid / CGT', subtitle: 'Captures pure uncensored economic risk aversion under explicit odds.', tag: 'Explicit Structural Risk' },
+        question: 'When should a researcher pick Columbia Card Task (CCT) over Cambridge Gambling Task (CGT)?',
+        answerExplanation:
+          'Pick CCT when you want to directly measure the gap between Hot affective sequential risk-taking and Cold analytical planning on the exact same explicit-odds deck!'
+      }
+    },
+    sandbox: {
+      title: '2×2 Risk Elicitation & Hot/Cold Taxonomy Map',
+      subtitle:
+        'Adjust Ambiguity Aversion, Hot Affective Arousal, Risk Tolerance, and Burst Censoring Cutoff to see how paradigms map and how censoring distorts raw BART means.',
+      type: 'risk-elicitation-matrix',
+      parameters: [
+        { id: 'ambiguityAversion', name: 'Ambiguity Sensitivity', symbol: 'Amb', min: 0, max: 100, step: 5, defaultValue: 60, description: 'Extra caution when explosion odds are hidden vs. explicit', unit: '%' },
+        { id: 'hotAffectiveState', name: 'Hot Sequential Arousal', symbol: 'Hot', min: 0, max: 100, step: 5, defaultValue: 70, description: 'Incremental excitement boosting CCT-Hot & manual BART clicks', unit: '%' },
+        { id: 'riskTolerance', name: 'Baseline Risk Tolerance', symbol: 'R_0', min: 10, max: 95, step: 5, defaultValue: 65, description: 'Intended stopping point (% of max capacity)', unit: '%' }
+      ],
+      explanationText:
+        'Compare Intended Risk (BRET / Auto-BART) against Censored Raw BART Mean and see the Hot-minus-Cold Affective Risk Gap!'
+    },
+    quiz: [
+      {
+        id: 'rev_q1',
+        question: 'Why does the Bomb Risk Elicitation Task (BRET) reveal the bomb location ONLY after the participant stops collecting boxes?',
+        options: [
+          'To hide the total number of boxes in the grid.',
+          'To prevent data truncation/censoring so intended risk choices are observed even on trials containing the bomb.',
+          'To force participants into hot emotional button-mashing.',
+          'To convert risk into a temporal delay discounting task.'
+        ],
+        correctIndex: 1,
+        explanation:
+          'Unlike manual BART—where popping interrupts and truncates intended pumps—revealing the bomb post-choice lets BRET observe every participant’s true stopping point k.',
+        conceptTaught: 'Censoring Prevention in BRET'
+      }
+    ]
+  },
+  {
+    id: 'somatic-marker-reversal-learning',
+    title: 'Affective Learning, Somatic Markers & Reversal Tasks (IGT & BELT)',
+    shortTitle: 'Somatic Markers & IGT / BELT',
+    category: 'time-social',
+    pioneers: ['Somatic Marker Hypothesis', 'Associative Reversal Learning'],
+    year: 1994,
+    tagline:
+      'In opaque reward–punishment environments (Iowa Gambling Task & BELT), anticipatory emotional signals ("somatic markers") guide adaptive shifts away from high-reward net-losing traps before conscious insight catches up.',
+    coreEquation:
+      'NetLearningScore = Σ(Advantageous C + D) − Σ(Disadvantageous A + B)',
+    coreEquationExplanation:
+      'Over five 20-trial blocks (100 trials total), healthy learners shift from seductive high-payout Decks A/B (+$100 with massive penalties) to steady net-positive Decks C/D (+$50 with mild penalties), yielding positive Net Scores.',
+    homoEconomicusView:
+      'Agents calculate exact expected value on every deck within 4 draws and switch instantaneously to Decks C and D.',
+    humanRealityView:
+      'Early trials lure almost everyone toward Decks A & B ($100 bills feel twice as exciting as $50)! Neurologically intact decision-makers gradually develop anticipatory skin-conductance "gut warnings" before touching A/B—and in BELT, adapt pump limits differently across Fixed-Low, Fixed-High, and Variable color cues.',
+    keyConcepts: [
+      'Iowa Gambling Task 4-Deck Asymmetry (High-Reward Traps A/B vs. Steady C/D)',
+      'Somatic Marker Hypothesis (Pre-Conscious Emotional Guidance)',
+      'Balloon Emotional Learning Task (BELT: Fixed vs. Variable Cue Adaptation)',
+      'Feedback Sensitivity & Perseveration Under Reversal'
+    ],
+    scientistDebate: {
+      scientistA: {
+        name: 'Somatic Marker Affective Theory',
+        affiliation: 'Affective Neuroscience',
+        stance:
+          'Visceral emotional signals generated in ventromedial prefrontal circuits steer humans away from catastrophic decks before explicit rule verbalization occurs.'
+      },
+      scientistB: {
+        name: 'Cognitive Awareness & Working-Memory Account',
+        affiliation: 'Cognitive Decision Modeling',
+        stance:
+          'Successful IGT performance correlates with explicit contingency awareness and working memory tracking recent net losses, especially on Deck B (rare huge loss).'
+      },
+      coreDebateQuestion:
+        'Do gut somatic feelings or explicit frequency tracking drive reversal learning across 100 IGT trials?',
+      empiricalConsensus:
+        'Both operate sequentially: emotional discomfort flags dangerous decks early, while explicit reversal tracking consolidates positive (C+D) − (A+B) block slopes.'
+    },
+    developerTakeaway:
+      'Play both the 4-deck Iowa Gambling Task and the 3-color BELT inside "Task Lab (13)" to experience firsthand how seductive +$100 rewards mask negative expected value!',
+    experiment: {
+      title: 'The Seductive Deck B Trap Diagnostic',
+      hypothesis:
+        'Rare large penalties (Deck B: +$100 × 9, −$1,250 × 1) deceive learners longer than frequent moderate penalties (Deck A).',
+      steps: [
+        {
+          id: 'igt_trap',
+          prompt:
+            'In the Iowa Gambling Task, Decks A and B both yield −$250 net loss per 10 cards, yet Deck A hits you with −$250 every 2nd card while Deck B gives nine straight +$100 wins before a single −$1,250 crash. Why do many learners keep picking Deck B?',
+          contextText: 'Known in IGT literature as the "Prominent Deck B Phenomenon."',
+          type: 'product-choice',
+          options: [
+            {
+              id: 'freq_bias',
+              label: 'Gain-Frequency Illusion: 90% win frequency feels safe despite devastating negative Expected Value',
+              detail: 'Humans weight win/loss frequency more intuitively than rare extreme variance',
+              badge: 'Empirical IGT Pattern',
+              isRational: true
+            },
+            {
+              id: 'equal_avoid',
+              label: 'Learners avoid Deck A and Deck B equally from Trial 1 because their EV is identical (−$25/card)',
+              detail: 'Assumes immediate Expected Value equivalence recognition',
+              badge: 'Rational EV Equivalence'
+            }
+          ]
+        }
+      ],
+      calculateResult: (answers) => {
+        const right = answers['igt_trap'] === 'freq_bias';
+        return {
+          userClassification: right ? 'Affective Reversal Strategist' : 'Expected-Value Idealist',
+          metricName: 'Frequency vs. Magnitude Insight',
+          userMetric: right ? 'Identified Prominent Deck B Bias' : 'Assumed Instant EV Equivalence',
+          rationalBenchmark: 'Avoid A & B equally based on −$25/draw EV',
+          empiricalHumanBenchmark: 'IGT studies show healthy controls still over-select Deck B relative to Deck A due to 90% win frequency',
+          verdict: right
+            ? 'Exactly right! High win frequency masks catastrophic tail risk—explaining why BELT and IGT separate feedback sensitivity from pure impulsivity.'
+            : 'Even though A and B share identical −$250/10-card expected loss, rare tail shocks make Deck B seductively sticky.',
+          psychologicalAnalysis:
+            'Associative learning tasks reveal how reward frequency vs. punishment magnitude shapes real-world financial and habit traps.'
+        };
+      }
+    },
+    caseStudy: {
+      brandOrContext: 'Ventromedial Prefrontal & Adolescent Feedback-Learning Studies',
+      headline: 'Separating Impulsivity from Associative Cue Learning (IGT & BELT)',
+      problemSummary:
+        'A risky consumer or clinical choice can stem either from failing to learn environmental odds or from knowing the danger and acting anyway.',
+      behavioralMechanism:
+        'While standard BART cannot tell whether high pumping reflects fearless impulsivity or slow learning, BELT introduces three colored balloons (Fixed-Low, Fixed-High, Variable) alongside IGT’s 100-trial 4-deck reversal schedule—isolating feedback sensitivity from baseline risk appetite.',
+      experimentSetup:
+        '5-block (20-trial/block) IGT Net Score tracking and 3-color BELT adaptive pump curves.',
+      empiricalData: {
+        labelA: 'Impaired Feedback / High Impulsivity Trajectory',
+        valueA: 'Negative Block 1–5 Net Score (< 0)',
+        labelB: 'Adaptive Somatic Learning Trajectory',
+        valueB: 'Climbs from −8 (Block 1) to +14 (Block 5)',
+        metricDescription: 'Net advantageous shift measures experiential reversal learning.'
+      },
+      ethicalTakeaway:
+        'Products with rare hidden catastrophic fees ("Deck B pricing") exploit human gain-frequency illusions and warrant clear upfront cost disclosure.',
+      interactiveComparison: {
+        optionA: { title: 'Deck A/B Pricing Structure', subtitle: 'Frequent small rewards/discounts hiding rare massive penalty fees.', tag: 'Negative-EV Trap' },
+        optionB: { title: 'Transparent Deck C/D Structure', subtitle: 'Steady predictable value with zero tail-shock traps.', tag: 'Sustainable Choice' },
+        question: 'How does BELT improve on single-color BART when studying behavioral adaptation?',
+        answerExplanation:
+          'By pairing distinct visual color cues with fixed-low, fixed-high, and variable breaking points, BELT measures whether a participant learns environmental regularities!'
+      }
+    },
+    sandbox: {
+      title: '100-Trial IGT & BELT Reversal Learning Simulator',
+      subtitle:
+        'Adjust Punishment Sensitivity, Learning Rate, and Reward Impulsivity to trace the 5-block IGT Net Score (C+D) − (A+B) and BELT color adaptation.',
+      type: 'igt-learning-curve',
+      parameters: [
+        { id: 'punishmentSensitivity', name: 'Punishment Sensitivity (Somatic Signal)', symbol: 'P_s', min: 10, max: 100, step: 5, defaultValue: 70, description: 'Emotional weight placed on deck penalties and pops', unit: '%' },
+        { id: 'learningRate', name: 'Associative Learning Rate (α)', symbol: 'α', min: 10, max: 100, step: 5, defaultValue: 65, description: 'Speed of updating beliefs across 5 trial blocks & BELT colors', unit: '%' },
+        { id: 'rewardImpulsivity', name: 'Immediate Gain Impulsivity (+$100 Pull)', symbol: 'Imp', min: 10, max: 100, step: 5, defaultValue: 40, description: 'Attraction to high immediate payouts on Decks A & B', unit: '%' }
+      ],
+      explanationText:
+        'Watch the 5-block IGT Net Score curve climb into positive teal territory (> 0) as Punishment Sensitivity and Learning Rate overcome Gain Impulsivity!'
+    },
+    quiz: [
+      {
+        id: 'igt_q1',
+        question: 'In the Iowa Gambling Task (IGT), what does a rising Net Score (C + D) − (A + B) across Blocks 1 through 5 indicate?',
+        options: [
+          'Growing preference for high-risk, net-losing decks.',
+          'Successful experiential learning shifting selections away from seductive net-losing Decks A/B toward advantageous Decks C/D.',
+          'Random button clicking with zero learning.',
+          'Increasing temporal delay discounting.'
+        ],
+        correctIndex: 1,
+        explanation:
+          'Decks C and D yield smaller immediate gains (+$50) but net positive long-run returns; shifting toward C+D yields positive Net Scores.',
+        conceptTaught: 'IGT Net Advantageous Learning Score'
+      }
+    ]
   }
 ];

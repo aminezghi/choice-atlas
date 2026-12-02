@@ -1,8 +1,11 @@
 # ChoiceAtlas User Guide
 
-## 1. Navigating the 34 Theory Labs
-- Use the left **Curriculum Sidebar** (organized into 7 interdisciplinary tracks) or press **`⌘K` / `Ctrl+K`** to jump immediately to any theory, label model, or framework.
+## 1. Navigating the 36 Theory Labs
+- Use the left **Curriculum Sidebar** (organized into 7 interdisciplinary tracks with independent scrolling) or press **`⌘K` / `Ctrl+K`** to jump immediately to any theory, label model, or framework.
 - Each theory opens with a structural summary comparing **Classical Rational Expectations** vs. **Empirical Behavioral Reality**, formal equations, key concepts, and competing scientific paradigms.
+
+## 2. Experimental Task Lab (`Task Lab (13)`)
+- Open **Task Lab (13)** in the top bar to filter tasks by probability type (`Ambiguous`, `Explicit`, `Mixed`, `Certain`), play any of the 13 risk & temporal paradigms (**BART variants**, **BELT**, **BRET**, **IGT**, **CGT**, **CCT Hot/Cold**, **Devil's Task**, **GDT**, **Delay Discounting**), or switch to **Compare All 13 Paradigms** for the full side-by-side taxonomy table.
 
 ## 2. The Four Tabs Inside Every Lab
 1. **Interactive Model Sandbox:** Drag parameter sliders to see SVG curves, structural diagrams, Logit shelf shares, and calculated ratios update live.

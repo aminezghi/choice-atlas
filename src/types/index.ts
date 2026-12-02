@@ -93,7 +93,9 @@ export type SandboxVisualType =
   | 'neophobia-acceptance-curve'
   | 'canteen-nudge-simulator'
   | 'dce-wtp-conjoint'
-  | 'pdo-origin-valuation';
+  | 'pdo-origin-valuation'
+  | 'risk-elicitation-matrix'
+  | 'igt-learning-curve';
 
 export interface SandboxConfig {
   title: string;

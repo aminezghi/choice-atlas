@@ -6,14 +6,14 @@
   <a href="https://github.com/aminezghi/choice-atlas/actions/workflows/qa-gate.yml"><img src="https://img.shields.io/github/actions/workflow/status/aminezghi/choice-atlas/qa-gate.yml?branch=main&style=for-the-badge&logo=githubactions&label=CI%20QA" alt="CI Status" /></a>
   <a href="https://aminezghi.github.io/choice-atlas/"><img src="https://img.shields.io/badge/Live_Workbench-GitHub_Pages-8a1253?style=for-the-badge" alt="Live Workbench" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code_License-MIT-2d3643?style=for-the-badge" alt="MIT Code License" /></a>
-  <a href="docs/USER_GUIDE.md"><img src="https://img.shields.io/badge/Interactive_Labs-34_Theories-18795b?style=for-the-badge" alt="34 Interactive Labs" /></a>
+  <a href="docs/USER_GUIDE.md"><img src="https://img.shields.io/badge/Interactive_Labs-36_Theories_+_13_Tasks-18795b?style=for-the-badge" alt="36 Theories + 13 Tasks" /></a>
   <a href="https://react.dev/"><img src="https://img.shields.io/badge/React_19-TypeScript-0284c7?style=for-the-badge&logo=react&logoColor=white" alt="React 19 + TypeScript" /></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-%E2%89%A518-339933?style=for-the-badge&logo=node.js" alt="Node.js >= 18" /></a>
 </p>
 
 > *"Connecting computational consumer trend mapping, agri-food labeling and choice experiments, motivational psychology, heuristics and nudges, and intertemporal game theory inside an interactive, 100% client-side learning laboratory."*
 
-- **Current Release:** `v1.0.0` (34 Theory Labs · 7 Interdisciplinary Tracks · 100-Agent Scenario Simulator · Dark Patterns X-Ray)
+- **Current Release:** `v1.0.0` (36 Theory Labs · 13 Playable Risk & Decision Tasks · 7 Interdisciplinary Tracks · 100-Agent Scenario Simulator · Dark Patterns X-Ray)
 - **Live Workbench:** [https://aminezghi.github.io/choice-atlas/](https://aminezghi.github.io/choice-atlas/)
 - **Repository:** [`https://github.com/aminezghi/choice-atlas`](https://github.com/aminezghi/choice-atlas)
 
@@ -45,7 +45,7 @@ Traditional textbooks isolate psychology, microeconomics, nutrition science, and
 
 ---
 
-## 2. The 7 Interdisciplinary Tracks (34 Interactive Labs)
+## 2. The 7 Interdisciplinary Tracks (36 Interactive Labs)
 
 | Track | Scientific Discipline | Core Theories & Frameworks Included | Labs |
 | :--- | :--- | :--- | :---: |
@@ -55,18 +55,20 @@ Traditional textbooks isolate psychology, microeconomics, nutrition science, and
 | **4. Habit Loops & Market Diffusion** | Behavioral Design | Diffusion of Innovations & Crossing the Chasm, Transtheoretical Stages of Change, Fogg Behavior Model (`B = MAP`) | **3** |
 | **5. Risk, Value & Mental Accounting** | Behavioral Economics | Prospect Theory & Loss Aversion, Mental Accounting & Sunk Cost, Framing Effects, Endowment & IKEA Effect, Peak-End Rule | **5** |
 | **6. Heuristics & Choice Architecture** | Decision Science | Dual-Process System 1 vs. 2, Decoy Effect, Anchoring & Adjustment, Choice Overload, Nudge Theory & Defaults, Zero-Price Effect | **6** |
-| **7. Intertemporal & Social Game Theory** | Neuro & Experimental Econ | Hyperbolic Discounting (`β-δ`), Construal Level Distance (CLT), Scarcity Bandwidth Tax, Ultimatum & Public Goods Games | **4** |
+| **7. Intertemporal & Social Game Theory** | Neuro & Experimental Econ | Hyperbolic Discounting (`β-δ`), Construal Level Distance (CLT), Scarcity Bandwidth Tax, Ultimatum & Public Goods, Risk Elicitation Paradigms, Somatic Markers & IGT/BELT | **6** |
 
 ---
 
 ## 3. Core Studio Workbenches
 
-1. **Theory Encyclopedia (`34` Labs × `4` Modes Each):**
+1. **Theory Encyclopedia (`36` Labs × `4` Modes Each):**
    - *Interactive Model Sandbox:* Real-time parametric SVG curves, structural equation graphs, Logit choice bars, and threshold charts.
    - *Behavioral Trial Lab:* Multi-step replication trials comparing your choices against neoclassical and empirical benchmarks.
    - *Real-World Case:* Applied market, retail, and public-policy case studies with interactive A/B dilemmas and ethics lenses.
    - *Mastery Check:* Graded conceptual checks with scientific explanations and progress badges.
-2. **Build Your Lab (`CustomScenarioBuilder`):**
+2. **Experimental Task Lab (`Task Lab (13)` Playable Paradigms + Taxonomy Matrix):**
+   - Interactive hands-on simulators for **BART**, **Automatic BART**, **BART-Y**, **Loss-Framed BART**, **Known-Probability BART**, **BELT**, **BRET (10×10 grid)**, **Iowa Gambling Task (IGT)**, **Cambridge Gambling Task (CGT)**, **Columbia Card Task (CCT Hot vs. Cold)**, **Devil's Task**, **Game of Dice Task (GDT)**, and **Delay Discounting Task (DDT)**, alongside a full **Compare All 13 Paradigms** taxonomy table.
+3. **Build Your Lab (`CustomScenarioBuilder`):**
    - Select from mission presets (including **Sustainable & Healthy Diet Transition**, **Youth Micro-Savings**, **Green Transit**, and **SaaS Subscription Pricing**), wire together up to **10 behavioral & labeling mechanisms**, vary audience skepticism and cognitive load, and simulate a live **100-agent consumer cohort** (`Loyal`, `Short-Term Churn`, `Reactance Backlash`, and Ethical Alignment).
 3. **Dark Patterns X-Ray (`DarkPatternsInspector`):**
    - Toggle an **X-Ray overlay** over a simulated e-commerce checkout funnel to expose manufactured scarcity, asymmetric decoys, pre-checked defaults, drip pricing, and exit-intent confirmshaming alongside ethical redesign alternatives.

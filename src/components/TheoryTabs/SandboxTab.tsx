@@ -1655,6 +1655,86 @@ export const SandboxTab: React.FC<SandboxTabProps> = ({ theory }) => {
           </div>
         );
       }
+
+      case 'risk-elicitation-matrix': {
+        const amb = values.ambiguityAversion ?? 60;
+        const hot = values.hotAffectiveState ?? 70;
+        const baseR = values.riskTolerance ?? 65;
+
+        const intendedPct = baseR;
+        const censoredBART = Math.max(12, Math.round(baseR * (1 - amb * 0.0025) - Math.max(0, baseR - 55) * 0.45));
+        const hotBoosted = Math.min(96, Math.round(baseR * 0.7 + hot * 0.28));
+        const coldPlan = Math.max(15, Math.round(baseR * 0.78 - amb * 0.12));
+
+        return (
+          <div className="space-y-4">
+            <div className="bg-canvas border border-hairline rounded-xl p-5 space-y-4">
+              <div className="flex justify-between text-xs font-mono text-secondary">
+                <span>ELICITATION PARADIGM COMPARISON</span>
+                <span className="text-brand font-bold">Hot − Cold Gap: +{hotBoosted - coldPlan}%</span>
+              </div>
+              <div className="space-y-2.5">
+                {[
+                  { label: 'BRET / Auto-BART (Uncensored Intended)', val: intendedPct, color: 'bg-teal' },
+                  { label: 'Manual BART (Burst-Censored Observed)', val: censoredBART, color: 'bg-amber' },
+                  { label: 'CCT-Hot (Affective Sequential Mode)', val: hotBoosted, color: 'bg-crimson' },
+                  { label: 'CCT-Cold / CGT (Deliberative Planning)', val: coldPlan, color: 'bg-brand' }
+                ].map((row) => (
+                  <div key={row.label} className="space-y-1">
+                    <div className="flex justify-between text-xs font-mono">
+                      <span className="text-ink">{row.label}</span>
+                      <span className="font-bold text-ink">{row.val}%</span>
+                    </div>
+                    <div className="w-full h-2.5 bg-elevated rounded-full overflow-hidden border border-hairline">
+                      <div className={`h-full ${row.color} transition-all`} style={{ width: `${row.val}%` }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      case 'igt-learning-curve': {
+        const pun = values.punishmentSensitivity ?? 70;
+        const lr = values.learningRate ?? 65;
+        const imp = values.rewardImpulsivity ?? 40;
+
+        const blockScores: number[] = [];
+        for (let b = 1; b <= 5; b++) {
+          const learnSignal = ((pun * 0.55 + lr * 0.45) - imp * 0.75) * (b - 1) * 0.12;
+          const score = Math.max(-18, Math.min(20, Math.round(-6 + learnSignal)));
+          blockScores.push(score);
+        }
+
+        const pts = blockScores.map((s, idx) => `${60 + idx * 95},${85 - s * 3.2}`).join(' ');
+        const finalNet = blockScores[4];
+
+        return (
+          <div className="space-y-4">
+            <div className="bg-canvas border border-hairline rounded-xl p-5">
+              <div className="flex justify-between text-xs font-mono text-secondary mb-2">
+                <span>5-BLOCK IOWA GAMBLING TASK LEARNING CURVE (C+D) − (A+B)</span>
+                <span className={finalNet >= 0 ? 'text-teal font-bold' : 'text-crimson font-bold'}>
+                  Block 5 Net Score: {finalNet >= 0 ? `+${finalNet}` : finalNet}
+                </span>
+              </div>
+              <svg viewBox="0 0 500 170" className="w-full h-44">
+                <line x1="40" y1="85" x2="465" y2="85" stroke="var(--border-strong)" strokeWidth="1.5" strokeDasharray="4 4" />
+                <line x1="40" y1="18" x2="40" y2="150" stroke="var(--border-strong)" strokeWidth="1.5" />
+                <polyline fill="none" stroke={finalNet >= 0 ? 'var(--accent-teal)' : 'var(--accent-crimson)'} strokeWidth="3" points={pts} />
+                {blockScores.map((s, idx) => (
+                  <g key={idx}>
+                    <circle cx={60 + idx * 95} cy={85 - s * 3.2} r="5" fill="var(--accent-primary)" />
+                    <text x={60 + idx * 95} y="164" textAnchor="middle" className="fill-secondary text-[10px] font-mono">B{idx + 1}</text>
+                  </g>
+                ))}
+              </svg>
+            </div>
+          </div>
+        );
+      }
     }
   };
 
